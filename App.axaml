@@ -1,0 +1,34 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="PomodoroTimer.App"
+             RequestedThemeVariant="Default">
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+        </Style>
+        <!-- Make TabItem underline white -->
+        <Style Selector="TabItem:selected /template/ Border#PART_SelectedPipe">
+	        <Setter Property="Background" Value="White"/>
+        </Style>
+        <!-- Change pointover TabItem color  -->
+        <Style Selector="TabItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+	        <Setter Property="Foreground" Value="White"/>
+            <!-- <Setter Property="Background" Value="#a8640c" /> -->
+        </Style>
+        <!-- Remove TextBox styles  -->
+        <Style Selector="TextBox:pointerover /template/ Border">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+        </Style>
+    </Application.Styles>
+    <Application.Resources>
+        <FontFamily x:Key="Montserrat">avares://PomodoroTimer/Assets/Fonts#Montserrat</FontFamily>
+    </Application.Resources>
+</Application>

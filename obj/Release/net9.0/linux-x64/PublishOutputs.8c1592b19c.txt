@@ -1,0 +1,6 @@
+/home/artemiy/VSCodeProjects/pomodorotimer/PomodoroTimer/pomodoro/PomodoroTimer.pdb
+/home/artemiy/VSCodeProjects/pomodorotimer/PomodoroTimer/pomodoro/Assets/Sounds/bells-notification.wav
+/home/artemiy/VSCodeProjects/pomodorotimer/PomodoroTimer/pomodoro/Assets/avalonia-logo.ico
+/home/artemiy/VSCodeProjects/pomodorotimer/PomodoroTimer/pomodoro/libHarfBuzzSharp.so
+/home/artemiy/VSCodeProjects/pomodorotimer/PomodoroTimer/pomodoro/libSkiaSharp.so
+/home/artemiy/VSCodeProjects/pomodorotimer/PomodoroTimer/pomodoro/PomodoroTimer

@@ -1,0 +1,131 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="450"
+        x:Class="PomodoroTimer.MainWindow"
+        Title="Pomodoro Timer"
+        Width="500" Height="550"
+        Background="#db962c"
+        FontFamily="{StaticResource Montserrat}"
+        Focusable="True"
+        Icon="/Assets/avalonia-logo.ico">
+
+    <Grid RowDefinitions="*,Auto">
+        <TabControl HorizontalAlignment="Center" VerticalAlignment="Center" x:Name="MyTabControl" Margin="0 0 0 120" Grid.Row="0">
+            <TabControl.Resources>
+                <DataTemplate x:Key="TabHeaderTemplate">
+                    <TextBlock Text="{Binding}" Width="100" HorizontalAlignment="Center" TextAlignment="Center" FontFamily="{StaticResource Montserrat}" />
+                </DataTemplate>
+            </TabControl.Resources>
+            
+            <TabControl.Styles>
+                <Style Selector="TabItem">
+                    <Setter Property="FontSize" Value="18" />
+                    <Setter Property="Foreground" Value="LightGray" />
+                    <Setter Property="FontWeight" Value="Regular" />
+                    <Setter Property="HeaderTemplate" Value="{StaticResource TabHeaderTemplate}" />
+                </Style>
+                <Style Selector="TabItem:selected">
+                    <Setter Property="Foreground" Value="White" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </Style>
+            </TabControl.Styles>
+
+
+            <TabItem Header="Pomodoro" PointerPressed="TabOnClick" Name="PomodoroTab">
+                <StackPanel Margin="0 90 0 0">
+                    <StackPanel Width="265" HorizontalAlignment="Center" Orientation="Horizontal">
+                        <TextBox
+                            IsReadOnly="False"
+                            MaxLength="2"
+                            Margin="13 0 0 0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            FontSize="72"
+                            FontWeight="700"
+                            Padding="0"
+                            Name="PomodoroTextBoxM"
+                            Text="25"
+                            KeyDown="TextBoxOnInput">
+                        </TextBox>
+                        <TextBlock 
+                            FontSize="72"
+                            FontWeight="700"
+                            Padding="0"
+                            Text=" : ">
+                        </TextBlock>
+                        <TextBox 
+                            IsReadOnly="False"
+                            MaxLength="2"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            FontSize="72"
+                            FontWeight="700"
+                            Padding="0"
+                            Name="PomodoroTextBoxS"
+                            Text="00"
+                            KeyDown="TextBoxOnInput">
+                        </TextBox>
+                    </StackPanel>
+                    <DockPanel Margin="0 50 0 0" HorizontalAlignment="Center" HorizontalSpacing="10">
+                        <Button HorizontalAlignment="Center" Padding="50 15" Click="ButtonPomodoroOnClick" Content="Start" Name="PomodoroButton"/>
+                        <Button Padding="20 15" Content="&#8617;" Click="StopButtonOnClick" Name="StopPomodoroButton"/>
+                    </DockPanel>
+                </StackPanel>
+            </TabItem>
+            <TabItem Header="Break" PointerPressed="TabOnClick" Name="BreakTab" Margin="40 0 0 0">
+                <StackPanel Margin="0 90 0 0">
+                    <StackPanel Width="265" HorizontalAlignment="Center" Orientation="Horizontal">
+                        <TextBox
+                            IsReadOnly="False"
+                            MaxLength="2"
+                            Margin="13 0 0 0"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            FontSize="72"
+                            FontWeight="700"
+                            Padding="0"
+                            Name="BreakTextBoxM"
+                            Text="05"
+                            KeyDown="TextBoxOnInput">
+                        </TextBox>
+                        <TextBlock 
+                            FontSize="72"
+                            FontWeight="700"
+                            Padding="0"
+                            Text=" : ">
+                        </TextBlock>
+                        <TextBox 
+                            IsReadOnly="False"
+                            MaxLength="2"
+                            BorderThickness="0"
+                            Background="Transparent"
+                            FontSize="72"
+                            FontWeight="700"
+                            Padding="0"
+                            Name="BreakTextBoxS"
+                            Text="00"
+                            KeyDown="TextBoxOnInput">
+                        </TextBox>
+                    </StackPanel>
+                    <DockPanel Margin="0 50 0 0" HorizontalAlignment="Center" HorizontalSpacing="10">
+                        <Button HorizontalAlignment="Center" Padding="50 15" Click="ButtonPomodoroOnClick" Content="Start" Name="BreakButton"/>
+                        <Button Padding="20 15" Content="&#8617;" Click="StopButtonOnClick" Name="StopBreakButton"/>
+                    </DockPanel>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        <StackPanel HorizontalAlignment="Center" Grid.Row="1" Margin="0 0 0 30" Spacing="15">
+            <CheckBox HorizontalAlignment="Center" IsChecked="True" Name="AutoStartCheckBox">Auto start timer</CheckBox>
+            <StackPanel Orientation="Horizontal" Spacing="5">
+                <Ellipse Fill="#161616" Width="25" Height="18" Tapped="BackgroundButtonOnClick"/>
+                <Ellipse Fill="#db962c" Width="25" Height="18" Tapped="BackgroundButtonOnClick"/>
+                <Ellipse Fill="#0277a2" Width="25" Height="18" Tapped="BackgroundButtonOnClick"/>
+                <Ellipse Fill="#81966d" Width="25" Height="18" Tapped="BackgroundButtonOnClick"/>
+                <Ellipse Fill="#984ba8" Width="25" Height="18" Tapped="BackgroundButtonOnClick"/>
+                <Ellipse Fill="#cd2a50" Width="25" Height="18" Tapped="BackgroundButtonOnClick"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
